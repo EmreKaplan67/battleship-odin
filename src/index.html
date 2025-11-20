@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battleship Game</title>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚓ Battleship ⚓</h1>
+        </header>
+        <main>
+            <section class="ship-placement-section">
+                <div class="ship-selector">
+                    <h3>Ships to Place:</h3>
+                    <div class="ships-list">
+                        <div class="ship-item" data-ship="carrier" data-size="5">
+                            <span>Carrier (5)</span>
+                            <button class="place-ship-btn">Place</button>
+                        </div>
+                        <div class="ship-item" data-ship="battleship" data-size="4">
+                            <span>Battleship (4)</span>
+                            <button class="place-ship-btn">Place</button>
+                        </div>
+                        <div class="ship-item" data-ship="cruiser" data-size="3">
+                            <span>Cruiser (3)</span>
+                            <button class="place-ship-btn">Place</button>
+                        </div>
+                        <div class="ship-item" data-ship="submarine" data-size="3">
+                            <span>Submarine (3)</span>
+                            <button class="place-ship-btn">Place</button>
+                        </div>
+                        <div class="ship-item" data-ship="destroyer" data-size="2">
+                            <span>Destroyer (2)</span>
+                            <button class="place-ship-btn">Place</button>
+                        </div>
+                    </div>
+                    <div class="placement-controls">
+                        <button id="rotate-ship">Rotate Ship</button>
+                        <button id="reset-choices">Reset Choices</button>
+                        <button id="start-game" disabled>Start Game</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="game-boards">
+                <div class="board-container">
+                    <h3>Your Board</h3>
+                    <div id="player-board" class="game-board"></div>
+                </div>
+
+                <div class="board-container">
+                    <h3>Enemy Board</h3>
+                    <div id="computer-board" class="game-board"></div>
+                </div>
+            </section>
+
+            <section class="game-stats">
+                <h4>Game Statistics</h4>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">Your Hits</div>
+                        <div class="stat-value" id="player-hits">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Enemy Hits</div>
+                        <div class="stat-value" id="computer-hits">0</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Your Ships</div>
+                        <div class="stat-value" id="player-ships">5</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Enemy Ships</div>
+                        <div class="stat-value" id="computer-ships">5</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="game-over-overlay" class="game-over-overlay hidden">
+        <div class="game-over-content">
+            <div id="trophy-icon">🏆</div>
+            <h2 id="game-over-title">Victory! 🎉</h2>
+            <p id="game-over-message">Congratulations! You sunk all enemy ships!</p>
+            
+            <div class="final-stats">
+                <h4>Final Statistics</h4>
+                <div class="final-stats-grid">
+                    <div class="final-stat-item">
+                        <div class="final-stat-label">Your Hits</div>
+                        <div class="final-stat-value" id="final-player-hits">0</div>
+                    </div>
+                    <div class="final-stat-item">
+                        <div class="final-stat-label">Enemy Hits</div>
+                        <div class="final-stat-value" id="final-computer-hits">0</div>
+                    </div>
+                    <div class="final-stat-item">
+                        <div class="final-stat-label">Your Accuracy</div>
+                        <div class="final-stat-value" id="final-accuracy">0%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="game-over-actions">
+                <button id="play-again-btn" class="play-again-btn">Play Again</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
